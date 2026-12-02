@@ -5,3 +5,4 @@ packages/
 .venv/
 __pycache__/
 *.py[cod]
+.aoc_session
