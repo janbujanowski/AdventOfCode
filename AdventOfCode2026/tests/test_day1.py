@@ -19,9 +19,15 @@ class Day1Tests(unittest.TestCase):
     def test_star_one(self) -> None:
         self.assertEqual(parsed_day("Day1.txt").star_one(), 108962172)
 
-    def test_star_two_is_explicitly_unimplemented(self) -> None:
-        with self.assertRaisesRegex(NotImplementedError, "star two"):
-            parsed_day("Day1_examplecase.txt").star_two()
+    def test_star_two_example(self) -> None:
+        solution = parsed_day("Day1_examplecase.txt")
+        solution.star_one()
+        self.assertEqual(solution.star_two(), 193050)
+
+    def test_star_two(self) -> None:
+        solution = parsed_day("Day1.txt")
+        solution.star_one()
+        self.assertEqual(solution.star_two(), 7919340)
 
 
 if __name__ == "__main__":

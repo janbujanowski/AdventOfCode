@@ -19,4 +19,5 @@ class Day:
         return self.multiplied_value
 
     def star_two(self) -> object:
-        raise NotImplementedError("Implement Day 1 star two in libs/day1.py.")
+        return math.prod([int(x[0]) for x in self.sorted_ids[-3:]])
+            
