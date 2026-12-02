@@ -16,8 +16,7 @@ class Day:
         self.sorted_ids = sorted(item_from_dictionary_for_value_sort, key=lambda item_from_iterable: item_from_iterable[id_of_property_to_sort_by], reverse=True)
         self.three_most_common_ids = [int(x[0]) for x in self.sorted_ids[:3]]
         self.multiplied_value = math.prod(self.three_most_common_ids)
-        
-        print(self.multiplied_value)
+        return self.multiplied_value
 
     def star_two(self) -> object:
-        print("not Implemented")
+        raise NotImplementedError("Implement Day 1 star two in libs/day1.py.")

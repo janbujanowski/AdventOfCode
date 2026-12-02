@@ -1,20 +1,27 @@
 import unittest
+from pathlib import Path
 
 from AdventOfCode2026.libs.day1 import Day
 
+INPUT_DIRECTORY = Path(__file__).resolve().parents[1] / "inputs_2026"
+
+
+def parsed_day(file_name: str) -> Day:
+    solution = Day()
+    solution.parse_input((INPUT_DIRECTORY / file_name).read_text(encoding="utf-8"))
+    return solution
+
 
 class Day1Tests(unittest.TestCase):
-    def test_star_one_is_explicitly_unimplemented(self) -> None:
-        solution = Day()
-        solution.parse_input("sample\n")
-        with self.assertRaisesRegex(NotImplementedError, "star one"):
-            solution.star_one()
+    def test_star_one_example(self) -> None:
+        self.assertEqual(parsed_day("Day1_examplecase.txt").star_one(), 186276)
+
+    def test_star_one(self) -> None:
+        self.assertEqual(parsed_day("Day1.txt").star_one(), 108962172)
 
     def test_star_two_is_explicitly_unimplemented(self) -> None:
-        solution = Day()
-        solution.parse_input("sample\n")
         with self.assertRaisesRegex(NotImplementedError, "star two"):
-            solution.star_two()
+            parsed_day("Day1_examplecase.txt").star_two()
 
 
 if __name__ == "__main__":
