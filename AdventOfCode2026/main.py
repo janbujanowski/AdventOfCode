@@ -4,7 +4,7 @@ from time import perf_counter
 from typing import Protocol
 
 
-DAY = 2
+DAY = 3
 INPUT_DIRECTORY = Path(__file__).resolve().parent / "inputs_2026"
 
 
