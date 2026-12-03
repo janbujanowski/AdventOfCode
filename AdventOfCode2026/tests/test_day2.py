@@ -38,10 +38,28 @@ class Day2Tests(unittest.TestCase):
         self.assertEqual(parsed_program("o").star_one(), 1)
 
     def test_star_one(self) -> None:
-        self.skipTest("Set the accepted answer")
+         self.assertEqual(parsed_day("Day2.txt").star_one(), 3362)
+
+    def test_star_two_example_rybryb(self) -> None:
+        self.assertEqual(parsed_program("rybryb").star_two(), 32)
+
+    def test_star_two_example_vrvbvg(self) -> None:
+        self.assertEqual(parsed_program("vrvbvg").star_two(), 33)
+
+    def test_star_two_example_groovyyoyo(self) -> None:
+        self.assertEqual(parsed_program("groovyyoyo").star_two(), 55)
+
+    def test_star_two_example_repeated_cycle(self) -> None:
+        self.assertEqual(parsed_program("roygbvroygbvroygbv").star_two(), 103)
 
     def test_star_two(self) -> None:
-        self.skipTest("Set the accepted answer")
+        self.assertEqual(parsed_day("Day2.txt").star_two(), 5509)
+        
+    def test_star_two_distance_to_next_waypoint(self) -> None:
+        day = parsed_program("roygbv")
+        self.assertEqual(day.distance_to_next_waypoint('r', 'o'), 1)
+        self.assertEqual(day.distance_to_next_waypoint('r', 'r'), 6)
+        self.assertEqual(day.distance_to_next_waypoint('b', 'g'), 5)
 
 
 if __name__ == "__main__":
